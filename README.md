@@ -1,16 +1,48 @@
-# React + Vite
+# Weather App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A simple and elegant weather application built with React that allows you to check the current weather for any city.
 
-Currently, two official plugins are available:
+![Weather App Screenshot](https://via.placeholder.com/800x450.png?text=Weather+App+UI)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Features
 
-## React Compiler
+*   **Current Weather:** Get the current temperature, weather condition, humidity, and wind speed.
+*   **City Search:** Search for any city in the world to get its weather forecast.
+*   **Responsive Design:** The application is designed to work on both desktop and mobile devices.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Technologies Used
 
-## Expanding the ESLint configuration
+*   [React](https://reactjs.org/)
+*   [Vite](https://vitejs.dev/)
+*   [OpenWeatherMap API](https://openweathermap.org/api)
+*   [GitHub Pages](https://pages.github.com/) for deployment.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Getting Started
+
+To get a local copy up and running follow these simple steps.
+
+### Prerequisites
+
+*   npm
+    ```sh
+    npm install npm@latest -g
+    ```
+
+### Installation
+
+1.  Clone the repo
+    ```sh
+    git clone https://github.com/Sainathmeharkar/Weather-App.git
+    ```
+2.  Install NPM packages
+    ```sh
+    npm install
+    ```
+3.  Start the development server
+    ```sh
+    npm run dev
+    ```
+
+## Live Demo
+
+You can view the live application here: [https://sainathmeharkar.github.io/Weather-App/](https://sainathmeharkar.github.io/Weather-App/)
