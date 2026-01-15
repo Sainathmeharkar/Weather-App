@@ -1,0 +1,354 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&display=swap');
+
+:root {
+  --font-main: 'Outfit', sans-serif;
+  --glass-bg: rgba(255, 255, 255, 0.25);
+  --glass-border: rgba(255, 255, 255, 0.5);
+  --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+  --text-primary: #2d3748;
+  --text-secondary: #4a5568;
+  --card-hover: rgba(255, 255, 255, 0.4);
+}
+
+.dark {
+  --glass-bg: rgba(17, 25, 40, 0.6);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+  --text-primary: #f7fafc;
+  --text-secondary: #a0aec0;
+  --card-hover: rgba(17, 25, 40, 0.8);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-main);
+  /* Prevent horizontal scrollbar caused by vector shapes */
+  overflow-x: hidden; 
+  width: 100%;
+}
+
+/* --- Fluid Layout Container --- */
+.app-container {
+  min-height: 100vh;
+  width: 100%;
+  transition: background 1s ease-in-out;
+  position: relative;
+  overflow: hidden; /* Clips the background blobs */
+}
+
+.content-wrapper {
+  width: 100%;
+  max-width: 1200px; /* Limits width on big screens */
+  margin: 0 auto;
+  padding: 2rem;
+  color: var(--text-primary);
+  position: relative;
+  z-index: 2;
+}
+
+/* --- Vector Background Shapes (Responsive) --- */
+.bg-shape {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  z-index: 1;
+  opacity: 0.6;
+}
+
+.shape-1 {
+  width: min(300px, 40vw); /* Scales with viewport */
+  height: min(300px, 40vw);
+  background: rgba(255, 255, 255, 0.3);
+  top: -5%;
+  left: -5%;
+}
+
+.shape-2 {
+  width: min(400px, 50vw);
+  height: min(400px, 50vw);
+  background: rgba(255, 255, 255, 0.2);
+  bottom: -5%;
+  right: -5%;
+}
+
+/* --- Glassmorphism --- */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  border-radius: 24px;
+}
+
+/* --- Header --- */
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  padding: 0 0.5rem;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo h1 {
+  font-size: clamp(1.5rem, 4vw, 2rem); /* Fluid Font Size */
+}
+
+/* --- Search Bar (Responsive) --- */
+.search-container {
+  display: flex;
+  padding: 0.5rem 1rem;
+  align-items: center;
+  margin-bottom: 3rem;
+  border-radius: 50px;
+  width: 100%; /* Take full width of parent */
+  max-width: 600px; /* But don't get too big */
+  margin-left: auto;
+  margin-right: auto;
+  transition: transform 0.2s ease;
+}
+
+.search-form {
+  display: flex;
+  align-items: center;
+  flex: 1; /* Takes available space */
+  gap: 10px;
+  color: var(--text-secondary);
+  min-width: 0; /* Prevents flex item from overflowing */
+}
+
+.search-container input {
+  background: transparent;
+  border: none;
+  outline: none;
+  width: 100%;
+  font-size: 1.1rem;
+  color: var(--text-primary);
+  font-family: var(--font-main);
+  min-width: 0; /* Critical for responsiveness */
+}
+
+.search-actions {
+  display: flex;
+  flex-shrink: 0; /* Buttons won't shrink */
+}
+
+/* Buttons */
+.icon-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 10px;
+  border-radius: 50%;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.icon-btn:hover {
+  background: rgba(255,255,255,0.2);
+}
+
+/* --- Main Weather Card (Hero - Responsive) --- */
+.hero-section {
+  margin-bottom: 3rem;
+}
+
+.weather-card.big {
+  padding: clamp(1.5rem, 4vw, 3rem); /* Less padding on mobile, more on desktop */
+}
+
+.big-card-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  flex-wrap: wrap; /* CRITICAL: Wraps on small screens */
+}
+
+.big-left {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex: 1 1 300px; /* Grow, Shrink, Basis */
+  justify-content: center; /* Center on wrap */
+}
+
+/* Fluid Typography for Temp */
+.temp-hero {
+  font-size: clamp(4rem, 10vw, 6rem); 
+  font-weight: 700;
+  line-height: 1;
+}
+
+.big-divider {
+  width: 1px;
+  height: 100px;
+  background: var(--glass-border);
+  display: block;
+}
+
+.big-right {
+  flex: 1 1 300px; /* Grow, Shrink, Basis */
+  min-width: 250px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* 2 columns */
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+/* Mobile Breakpoint for Hero Card */
+@media (max-width: 768px) {
+  .big-card-content {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .big-left {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .big-divider {
+    display: none; /* Hide divider on mobile */
+  }
+
+  .big-right {
+    width: 100%;
+  }
+}
+
+/* --- Small Cards Grid (Responsive) --- */
+.section-block {
+  margin-bottom: 3rem;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 1.5rem;
+}
+
+.grid-container {
+  display: grid;
+  /* Auto-fit magic: Creates as many columns as fit, minimum 150px wide */
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 1.5rem;
+}
+
+.weather-card.small {
+  padding: 1rem;
+  position: relative;
+  transition: transform 0.2s;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 140px; /* Ensure uniform height */
+}
+
+/* Action Buttons Overlay */
+.delete-btn, .fav-btn {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  z-index: 10;
+}
+
+.delete-btn { background: #ff6b6b; color: white; }
+.fav-btn { background: #4ecdc4; color: white; }
+
+/* --- Horizontal Scroll (Touch Friendly) --- */
+.scroll-container {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  padding: 1rem 0.5rem;
+  -webkit-overflow-scrolling: touch; /* Smooth scroll on iOS */
+  margin: 0 -1rem; /* Negative margin to pull to edge on mobile */
+  padding-left: 1rem; /* Compensate padding */
+  padding-right: 1rem;
+}
+
+.scroll-container::-webkit-scrollbar {
+  height: 6px;
+}
+
+.scroll-container::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.3);
+  border-radius: 10px;
+}
+
+.scroll-item {
+  min-width: 160px; /* Fixed width for scroll items */
+  flex-shrink: 0;
+}
+
+/* --- Global Mobile Adjustments --- */
+@media (max-width: 480px) {
+  .content-wrapper {
+    padding: 1rem; /* Smaller padding on phone screens */
+  }
+
+  .search-container {
+    margin-bottom: 2rem;
+  }
+
+  .temp-hero {
+    font-size: 3.5rem; /* Ensure it fits on small screens */
+  }
+
+  .grid-container {
+    grid-template-columns: repeat(2, 1fr); /* Force 2 columns on mobile */
+    gap: 10px;
+  }
+  
+  /* If screen is TINY (iPhone SE) go to 1 column */
+  @media (max-width: 360px) {
+    .grid-container {
+      grid-template-columns: 1fr;
+    }
+  }
+}
+/* Update this section in src/App.css */
+.scroll-container {
+  display: flex;
+  gap: 1.5rem; /* More space between cards */
+  overflow-x: auto;
+  padding: 1rem 0.5rem; /* Padding prevents shadows getting cut off */
+  margin: 0; /* Remove negative margins if they cause overflow */
+  scroll-behavior: smooth;
+  
+  /* Hide scrollbar for Chrome, Safari and Opera */
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+.scroll-container::-webkit-scrollbar {
+  display: none;
+}
