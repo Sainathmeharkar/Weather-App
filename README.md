@@ -2,7 +2,7 @@
 
 A simple and elegant weather application built with React that allows you to check the current weather for any city.
 
-![Weather App Screenshot](https://ibb.co/p68B43qK)
+![Weather App Screenshot](https://i.ibb.co/RGmkQC86/weather.png)
 
 ## Features
 
